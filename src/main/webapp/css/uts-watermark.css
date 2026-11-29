@@ -1,0 +1,18 @@
+/* Marca de agua institucional DUTS: fotografía de la entrada del campus UTS. */
+html { background-color: #f5f6f2; }
+body.bg-light {
+  background-color: #f5f6f2 !important;
+  background-image: linear-gradient(rgba(255,255,255,.88), rgba(255,255,255,.88)),
+    url('https://www.uts.edu.co/wp-content/uploads/2026/09/identidad2.jpg') !important;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+/* Mantiene las tarjetas legibles sobre la fotografía. */
+.card, .list-group, .modal-content, .dropdown-menu {
+  background-color: rgba(255,255,255,.96);
+}
+@media (max-width: 768px) {
+  body.bg-light { background-attachment: scroll; background-position: center top; }
+}

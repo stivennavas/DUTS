@@ -1,0 +1,1 @@
+Coloca aquí fotografías institucionales de la UTS en formato JPG, PNG o WEBP. Aparecerán automáticamente en galeria.jsp.
