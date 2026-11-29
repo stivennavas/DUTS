@@ -1,0 +1,89 @@
+DUTS - VERSION SIMPLIFICADA
+Java 8 | JSP clásico | JDBC | MySQL | Maven | Bootstrap 5 | Tomcat 7
+
+ESTRUCTURA PRINCIPAL
+src/main/webapp/
+  index.jsp              Redireccion segun sesion
+  conexion.jsp           Conexion JDBC
+  seguridad.jsp          Hash de contrasenas (PBKDF2)
+  login.jsp              Inicio de sesion
+  registro.jsp           Registro y creacion de billetera
+  recuperar.jsp          Solicitud de recuperacion demostrativa
+  restablecer.jsp        Restablecimiento demostrativo
+  cerrarSesion.jsp       Cierre de sesion
+  estudiante.jsp         Panel y funcionalidades del estudiante
+  administrador.jsp      Panel y funcionalidades del administrador
+  procesar.jsp            Acciones POST y operaciones MySQL
+
+INSTALACION
+1. Haz copia de seguridad si ya tienes una base de datos DUTS.
+2. Para una instalacion nueva ejecuta database/duts_db.sql en MySQL Workbench.
+3. Configura usuario y clave MySQL en conexion.jsp.
+4. Abre el proyecto Maven en NetBeans y ejecuta en Tomcat 7.
+5. Registra un estudiante desde la pantalla de registro.
+6. Para asignar administrador ejecuta: UPDATE usuarios SET rol='ADMINISTRADOR' WHERE correo='correo@ejemplo.com';
+
+FUNCIONALIDADES INCLUIDAS
+- Usuarios: registro, login, perfil, recuperacion demostrativa y cierre de sesion.
+- DUTS: saldo, transferencia, movimientos y promedios semanales, mensuales, semestrales y anuales.
+- Eventos: creacion, consulta, busqueda por titulo/categoria, inscripcion y cancelacion.
+- Recompensa por asistencia: solo se acredita al confirmar asistencia; cada inscripcion cambia de INSCRITO a ASISTIO una sola vez.
+- Dashboard con saldo, acumulado y progreso hacia 70.000 DUTS.
+- 10 funcionalidades adicionales: 1) notificaciones, 2) categorias de eventos, 3) busqueda y filtros, 4) ranking, 5) insignias, 6) reportes, 7) exportacion CSV, 8) solicitudes de soporte, 9) calendario academico y 10) evaluacion de eventos.
+- Noticias: publicacion y ocultamiento administrativo.
+- Ajustes administrativos de saldo y consulta de reportes generales.
+
+LIMITACIONES Y SEGURIDAD
+- La recuperacion de contrasena es demostrativa y requiere correo SMTP para uso real.
+- La version es academica y debe probarse en el entorno local. Antes de produccion se recomienda CSRF, escape HTML completo, validacion de roles en todas las rutas, expiracion de codigos QR y pruebas de concurrencia.
+- Las transferencias y recompensas usan transacciones/controles basicos; probar con datos ficticios antes de usar.
+- DUTS es una moneda simulada para el proyecto.
+
+NUEVAS FUNCIONALIDADES
+- Calendario academico: estudiantes y administradores pueden consultar los eventos ordenados por fecha.
+- Evaluacion de eventos: un estudiante solo puede calificar una vez un evento cuya asistencia haya sido confirmada por el administrador. La calificacion va de 1 a 5.
+- La asistencia se confirma manualmente desde el panel del administrador. Al confirmarla, se acredita la recompensa DUTS una sola vez.
+- Se retiraron las funciones de asistencia por QR y auditoria administrativa. Los reportes ahora se encuentran bajo el nombre sencillo "Reportes".
+
+
+ACTUALIZACIÓN DE DISEÑO
+- Se cambió el color azul principal por verde limón institucional.
+- Se agregó el logo UTS en el encabezado de las páginas principales.
+- Se agregó un pie de página institucional.
+- En el panel administrativo, el acceso “CRUD de eventos y asistencia” ahora aparece como “Eventos y Asistencia”.
+- Se ajustó javax.servlet-api a la versión 3.0.1, compatible con Servlet 3.0 de Apache Tomcat 7; el proyecto usa Java 8.
+
+Ajuste visual adicional:
+- El logo UTS del encabezado se redujo a 220 px (180 px en móviles).
+- El pie de página ahora se mantiene en el borde inferior de la ventana cuando el contenido es corto; si la página tiene mucho contenido, queda después del contenido sin superponerse.
+
+
+IMÁGENES Y FOTOGRAFÍAS (ACTUALIZACIÓN)
+- Los estudiantes pueden actualizar su foto desde Mi perfil.
+- El administrador puede adjuntar una imagen/logo al crear o editar un evento.
+- Formatos permitidos: JPG, PNG y WEBP; tamaño máximo 3 MB por archivo.
+- Las imágenes se guardan en la carpeta uploads del despliegue web y MySQL almacena solo la ruta.
+- La base de datos requiere las columnas usuarios.foto_url y eventos.imagen_url. Ejecuta el bloque nuevo de migracion_funcionalidades.sql en la base existente.
+- Se agregó Galería UTS al menú del estudiante. Para mostrar fotografías reales, copia archivos JPG/PNG/WEBP en src/main/webapp/img/galeria/.
+- El cargador usa Servlet 3.0 (javax.servlet), compatible con Apache Tomcat 7.
+
+
+MARCA DE AGUA INSTITUCIONAL
+Se agregó css/uts-watermark.css a las páginas JSP con interfaz. Usa una fotografía de la entrada del campus publicada en el sitio oficial UTS: https://www.uts.edu.co/wp-content/uploads/2026/09/identidad2.jpg. La imagen se carga desde el sitio institucional, por lo que el equipo cliente necesita conexión a Internet para verla; si no hay conexión, se conserva el fondo claro. La capa blanca al 88% mantiene la legibilidad del contenido.
+
+
+ACTUALIZACION DE EVENTOS
+- En el formulario de eventos, la categoría ahora se selecciona desde la lista activa de categorias_eventos.
+- El tipo de evento ofrece GENERAL y PROFESIONAL.
+- Para una base de datos existente, ejecuta database/migracion_funcionalidades.sql en MySQL Workbench.
+- La migración convierte los eventos antiguos OTORGA_DUTS a PROFESIONAL y elimina OTORGA_DUTS del ENUM.
+
+
+ACTUALIZACION DE TOTAL ACUMULADO Y META DE GRADUACION
+- Al enviar una transferencia, se descuentan los DUTS tanto de saldo_disponible como de total_acumulado del emisor.
+- Al recibir una transferencia, se incrementan saldo_disponible y total_acumulado del destinatario.
+- Los ajustes administrativos negativos también disminuyen ambos valores. Los ajustes positivos y las recompensas siguen aumentando ambos valores.
+- El total_acumulado nunca se deja negativo por un descuento; se utiliza GREATEST(...,0).
+- El dashboard muestra "Meta de graduación cumplida" solo mientras total_acumulado sea igual o superior a 70.000 DUTS. Si baja de esa cantidad, vuelve a mostrar cuánto falta.
+- La meta no bloquea la inscripción a eventos. No se agregó ninguna columna nueva ni se requiere migración SQL para este cambio.
+- No se modificó el funcionamiento de las notificaciones.
