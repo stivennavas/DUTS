@@ -1,6 +1,12 @@
 DUTS - VERSION SIMPLIFICADA
 Java 8 | JSP clásico | JDBC | MySQL | Maven | Bootstrap 5 | Tomcat 7
 
+CREDENCIALES DE ACCESO USUARIOS A PAGINA DUTS
+* bnavas@uts.edu.co
+  ADMINISTRADOR123
+* navas@uts.edu.co
+  estudiante123
+
 ESTRUCTURA PRINCIPAL
 src/main/webapp/
   index.jsp              Redireccion segun sesion
